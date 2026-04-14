@@ -24,10 +24,10 @@
 
     <!-- Action Buttons -->
     <div class="flex gap-4 mb-8">
-        <a href="{{ route('pharmacist.prescriptions.index') }}" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+        <a href="{{ route('pharmacist.prescriptions.index') }}" class="bg-blue-600 text-black px-6 py-2 rounded-lg hover:bg-blue-700">
             Lihat Semua Resep
         </a>
-        <a href="{{ route('pharmacist.payments.index') }}" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700">
+        <a href="{{ route('pharmacist.payments.index') }}" class="bg-green-600 text-black px-6 py-2 rounded-lg hover:bg-green-700">
             Lihat Pembayaran
         </a>
     </div>

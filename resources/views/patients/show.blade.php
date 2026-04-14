@@ -81,8 +81,8 @@
 
     <!-- Action Buttons -->
     <div class="mt-6 flex gap-4">
-        <a href="{{ route('patients.edit', $patient) }}" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Edit Data</a>
-        <a href="{{ route('patients.index') }}" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700">Kembali</a>
+        <a href="{{ route('patients.edit', $patient) }}" class="bg-blue-600 text-black px-6 py-2 rounded-lg hover:bg-blue-700">Edit Data</a>
+        <a href="{{ route('patients.index') }}" class="bg-gray-600 text-black px-6 py-2 rounded-lg hover:bg-gray-700">Kembali</a>
     </div>
 </div>
 @endsection

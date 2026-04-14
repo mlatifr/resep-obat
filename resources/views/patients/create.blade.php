@@ -87,10 +87,10 @@
 
         <!-- Buttons -->
         <div class="flex gap-4 pt-6 border-t border-gray-200">
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-200 transform hover:scale-105">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-black font-bold py-3 px-8 rounded-lg shadow-lg transition duration-200 transform hover:scale-105">
                 💾 Simpan Pasien
             </button>
-            <a href="{{ route('patients.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-200">
+            <a href="{{ route('patients.index') }}" class="bg-gray-500 hover:bg-gray-600 text-black font-bold py-3 px-8 rounded-lg shadow-lg transition duration-200">
                 ❌ Batal
             </a>
         </div>

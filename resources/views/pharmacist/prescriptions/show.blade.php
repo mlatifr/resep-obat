@@ -79,11 +79,11 @@
         @if($prescription->status === 'pending')
             <form action="{{ route('pharmacist.prescriptions.serve', $prescription) }}" method="POST" style="display: inline;">
                 @csrf
-                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Mulai Melayani</button>
+                <button type="submit" class="bg-blue-600 text-black px-6 py-2 rounded-lg hover:bg-blue-700">Mulai Melayani</button>
             </form>
-            <a href="{{ route('pharmacist.payments.create', $prescription) }}" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700">Proses Pembayaran</a>
+            <a href="{{ route('pharmacist.payments.create', $prescription) }}" class="bg-green-600 text-black px-6 py-2 rounded-lg hover:bg-green-700">Proses Pembayaran</a>
         @else
-            <a href="{{ route('pharmacist.payments.create', $prescription) }}" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700">Proses Pembayaran</a>
+            <a href="{{ route('pharmacist.payments.create', $prescription) }}" class="bg-green-600 text-black px-6 py-2 rounded-lg hover:bg-green-700">Proses Pembayaran</a>
         @endif
     </div>
 </div>

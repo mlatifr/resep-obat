@@ -67,10 +67,10 @@
         @if($payment->status === 'pending')
             <form action="{{ route('pharmacist.payments.complete', $payment) }}" method="POST" style="display: inline;">
                 @csrf
-                <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700">Selesaikan Pembayaran</button>
+                <button type="submit" class="bg-green-600 text-black px-6 py-2 rounded-lg hover:bg-green-700">Selesaikan Pembayaran</button>
             </form>
         @endif
-        <a href="{{ route('pharmacist.payments.receipt', $payment) }}" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" target="_blank">Unduh Resi PDF</a>
+        <a href="{{ route('pharmacist.payments.receipt', $payment) }}" class="bg-blue-600 text-black px-6 py-2 rounded-lg hover:bg-blue-700" target="_blank">Unduh Resi PDF</a>
     </div>
 </div>
 @endsection

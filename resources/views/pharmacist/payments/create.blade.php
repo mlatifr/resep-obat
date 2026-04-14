@@ -36,8 +36,8 @@
 
         <!-- Buttons -->
         <div class="flex gap-4">
-            <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700">Catat Pembayaran</button>
-            <a href="{{ route('pharmacist.prescriptions.show', $prescription) }}" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700">Batal</a>
+            <button type="submit" class="bg-green-600 text-black px-6 py-2 rounded-lg hover:bg-green-700">Catat Pembayaran</button>
+            <a href="{{ route('pharmacist.prescriptions.show', $prescription) }}" class="bg-gray-600 text-black px-6 py-2 rounded-lg hover:bg-gray-700">Batal</a>
         </div>
     </form>
 </div>

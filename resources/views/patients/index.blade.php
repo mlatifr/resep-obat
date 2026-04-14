@@ -4,7 +4,7 @@
 <div class="bg-white rounded-lg shadow-md p-6">
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-3xl font-bold text-gray-900">Daftar Pasien</h1>
-        <a href="{{ route('patients.create') }}" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700">+ Tambah Pasien</a>
+        <a href="{{ route('patients.create') }}" class="bg-green-600 text-black px-6 py-2 rounded-lg hover:bg-green-700">+ Tambah Pasien</a>
     </div>
 
     @if($patients->count() > 0)
