@@ -83,18 +83,14 @@ class PrescriptionService
      */
     private function addPrescriptionItems(Prescription $prescription, array $items): void
     {
-        $prescriptionDate = $prescription->examination->examination_date ?? now();
-
         foreach ($items as $item) {
-            $price = $this->medicineService->getCurrentPrice($item['medicine_id'], $prescriptionDate);
-
             PrescriptionItem::create([
                 'prescription_id' => $prescription->id,
                 'medicine_id' => $item['medicine_id'],
                 'medicine_name' => $item['medicine_name'],
                 'quantity' => $item['quantity'],
-                'unit_price' => $price ?? 0,
-                'total_price' => ($price ?? 0) * $item['quantity'],
+                'unit_price' => $item['unit_price'],
+                'total_price' => $item['total_price'],
                 'instructions' => $item['instructions'] ?? null,
             ]);
         }

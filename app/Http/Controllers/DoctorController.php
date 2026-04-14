@@ -200,6 +200,12 @@ class DoctorController extends Controller
      */
     public function updatePrescription(StorePrescriptionRequest $request, Prescription $prescription)
     {
+        \Log::info('DoctorController::updatePrescription called', [
+            'prescription_id' => $prescription->id,
+            'request_items' => $request->items,
+            'notes' => $request->notes,
+        ]);
+
         $this->authorize('update', $prescription);
 
         if (!$prescription->canBeModified()) {
@@ -212,7 +218,12 @@ class DoctorController extends Controller
             $request->notes
         );
 
-        return redirect()->route('doctor.prescriptions.show', $prescription)
+        $redirectUrl = route('doctor.prescriptions.show', ['prescription' => $prescription->id]);
+        \Log::info('DoctorController::updatePrescription redirecting', [
+            'redirect_url' => $redirectUrl,
+        ]);
+
+        return redirect($redirectUrl)
             ->with('success', 'Resep berhasil diperbarui.');
     }
 }

@@ -45,6 +45,7 @@
                             <input type="number" name="items[0][unit_price]" placeholder="Harga" readonly class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-gray-100 unit-price">
                         </div>
                     </div>
+                    <input type="hidden" name="items[0][total_price]" class="total-price" value="0">
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Instruksi Penggunaan</label>
                         <textarea name="items[0][instructions]" placeholder="Contoh: 3x sehari sebelum makan" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2" rows="2"></textarea>
@@ -86,10 +87,21 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.item-row').forEach((row) => {
             const qty = row.querySelector('.quantity-input');
             const price = row.querySelector('.unit-price');
+            const totalPriceInput = row.querySelector('.total-price');
             if (qty && price && qty.value) {
-                total += parseFloat(price.value || 0) * parseInt(qty.value || 0);
+                const qtyValue = parseInt(qty.value || 0);
+                const priceValue = parseFloat(price.value || 0);
+                const rowTotal = priceValue * qtyValue;
+                console.log('Row calculation:', { qtyValue, priceValue, rowTotal });
+                if (totalPriceInput) {
+                    totalPriceInput.value = rowTotal;
+                }
+                total += rowTotal;
+            } else if (totalPriceInput) {
+                totalPriceInput.value = 0;
             }
         });
+        console.log('Total price calculated:', total);
         document.getElementById('totalPrice').textContent = total.toLocaleString('id-ID');
     }
 
@@ -106,12 +118,12 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        // Get examination date from the form
-        const examinationDate = document.querySelector('input[name="examination_date"]')?.value || '{{ $examination->examination_date->format('Y-m-d\TH:i') }}';
+        // Use today's date for price calculation
+        const today = new Date().toISOString();
 
         console.log('Fetching prices for medicine:', {
             medicineId: medicineId,
-            examinationDate: examinationDate,
+            todayDate: today,
             url: `/api/medicines/${medicineId}/prices`
         });
 
@@ -129,9 +141,11 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(data => {
                 console.log('Price API response data:', data);
 
-                // Find current price based on examination date
-                const currentPrice = findCurrentPrice(data.prices, examinationDate);
+                // Find current price based on today's date
+                const currentPrice = findCurrentPrice(data.prices, today);
+                console.log('Current price found:', currentPrice);
                 unitPrice.value = currentPrice ?? 0;
+                console.log('Unit price set to:', unitPrice.value);
                 updateTotalPrice();
             })
             .catch(error => {
@@ -149,40 +163,66 @@ document.addEventListener('DOMContentLoaded', function() {
         const target = new Date(targetDate);
 
         for (const price of prices) {
-            const startDateStr = price.start_date?.value || price.start_date;
-            const endDateStr = price.end_date?.value || price.end_date;
+                    // Handle different date formats from API
+                    let startDateStr, endDateStr;
 
-            if (!startDateStr || !endDateStr) continue;
+                    if (typeof price.start_date === 'object' && price.start_date?.value) {
+                        startDateStr = price.start_date.value;
+                    } else if (typeof price.start_date === 'string') {
+                        startDateStr = price.start_date;
+                    } else {
+                        console.warn('Invalid start_date format:', price.start_date);
+                        continue;
+                    }
 
-            try {
-                const startDate = new Date(startDateStr);
-                const endDate = new Date(endDateStr);
+                    if (price.end_date === null || price.end_date === undefined) {
+                        endDateStr = null;
+                    } else if (typeof price.end_date === 'object' && price.end_date?.value) {
+                        endDateStr = price.end_date.value;
+                    } else if (typeof price.end_date === 'string') {
+                        endDateStr = price.end_date;
+                    } else {
+                        console.warn('Invalid end_date format:', price.end_date);
+                        endDateStr = null;
+                    }
 
-                if (target >= startDate && target <= endDate) {
-                    return price.unit_price || 0;
+                    if (!startDateStr) continue;
+
+                    try {
+                        const startDate = new Date(startDateStr);
+                        const endDate = endDateStr ? new Date(endDateStr) : null;
+
+                        // If end_date is null, it means the price is valid from start_date onwards
+                        if (endDate === null) {
+                            if (target >= startDate) {
+                                console.log('Found price with no end date (create):', price.unit_price);
+                                return price.unit_price || 0;
+                            }
+                        } else {
+                            if (target >= startDate && target <= endDate) {
+                                console.log('Found price in range (create):', price.unit_price, 'for date:', targetDate);
+                                return price.unit_price || 0;
+                            }
+                        }
+                    } catch (e) {
+                        console.warn('Error parsing dates for price (create):', price, e);
+                        continue;
+                    }
                 }
-            } catch (e) {
-                console.warn('Error parsing dates for price:', price, e);
-                continue;
-            }
-        }
 
-        return null;
-    }
-
-    function registerRow(row) {
-        const select = row.querySelector('.medicine-select');
-        const qty = row.querySelector('.quantity-input');
-        const remove = row.querySelector('.remove-item');
-
+                console.log('No valid price found for date (create):', targetDate);
         if (select) {
             select.addEventListener('change', function() {
+                console.log('Medicine selected, fetching price...');
                 fetchPrice(this);
             });
         }
 
         if (qty) {
-            qty.addEventListener('input', updateTotalPrice);
+            qty.addEventListener('input', function() {
+                console.log('Quantity changed, updating total price...');
+                updateTotalPrice();
+            });
         }
 
         if (remove) {
@@ -204,8 +244,10 @@ document.addEventListener('DOMContentLoaded', function() {
             input.name = input.name.replace(/\[\d+\]/, `[${itemCount}]`);
             if (input.tagName.toLowerCase() === 'select') {
                 input.selectedIndex = 0;
-            } else {
+            } else if (input.type !== 'hidden') {
                 input.value = '';
+            } else if (input.classList.contains('total-price')) {
+                input.value = '0';
             }
         });
 

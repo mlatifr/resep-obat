@@ -18,6 +18,18 @@
         <form action="{{ route('doctor.prescriptions.update', $prescription) }}" method="POST" id="prescriptionForm" class="space-y-6">
             @csrf
             @method('PATCH')
+            <input type="hidden" name="examination_id" value="{{ $prescription->examination_id }}"
+
+            @if($errors->any())
+                <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
+                    <strong class="font-semibold">Terdapat kesalahan pada form:</strong>
+                    <ul class="mt-2 list-disc list-inside text-sm">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             <!-- Prescription Items -->
             <div>
@@ -45,6 +57,7 @@
                                     <input type="number" name="items[{{ $index }}][unit_price]" placeholder="Harga" readonly class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-gray-100 unit-price" value="{{ $item->unit_price }}">
                                 </div>
                             </div>
+                            <input type="hidden" name="items[{{ $index }}][total_price]" class="total-price" value="{{ $item->total_price }}">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700">Instruksi Penggunaan</label>
                                 <textarea name="items[{{ $index }}][instructions]" placeholder="Contoh: 3x sehari sebelum makan" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2" rows="2">{{ $item->instructions }}</textarea>
@@ -79,17 +92,53 @@
 
         <script>
         document.addEventListener('DOMContentLoaded', function() {
+            console.log('Edit prescription page script loaded');
             let itemCount = {{ $prescription->items->count() }};
+
+            const prescriptionForm = document.getElementById('prescriptionForm');
+            if (prescriptionForm) {
+                prescriptionForm.addEventListener('submit', function(event) {
+                    console.log('prescriptionForm submit triggered', {
+                        action: prescriptionForm.action,
+                        method: prescriptionForm.method,
+                        itemCount: itemCount,
+                        items: Array.from(document.querySelectorAll('.item-row')).map((row) => ({
+                            medicine_id: row.querySelector('.medicine-select')?.value,
+                            quantity: row.querySelector('.quantity-input')?.value,
+                            unit_price: row.querySelector('.unit-price')?.value,
+                            total_price: row.querySelector('.total-price')?.value,
+                        })),
+                    });
+                });
+            }
+
+            const submitButton = document.querySelector('button[type="submit"]');
+            if (submitButton) {
+                submitButton.addEventListener('click', function() {
+                    console.log('Save button clicked');
+                });
+            }
 
             function updateTotalPrice() {
                 let total = 0;
                 document.querySelectorAll('.item-row').forEach((row) => {
                     const qtyInput = row.querySelector('.quantity-input');
                     const priceInput = row.querySelector('.unit-price');
+                    const totalPriceInput = row.querySelector('.total-price');
                     if (qtyInput && priceInput && qtyInput.value) {
-                        total += parseFloat(priceInput.value || 0) * parseInt(qtyInput.value || 0);
+                        const qtyValue = parseInt(qtyInput.value || 0);
+                        const priceValue = parseFloat(priceInput.value || 0);
+                        const rowTotal = priceValue * qtyValue;
+                        console.log('Row calculation (edit):', { qtyValue, priceValue, rowTotal });
+                        if (totalPriceInput) {
+                            totalPriceInput.value = rowTotal;
+                        }
+                        total += rowTotal;
+                    } else if (totalPriceInput) {
+                        totalPriceInput.value = 0;
                     }
                 });
+                console.log('Total price calculated (edit):', total);
                 document.getElementById('totalPrice').textContent = total.toLocaleString('id-ID');
             }
 
@@ -106,12 +155,12 @@
                     return;
                 }
 
-                // Get examination date from the prescription's examination
-                const examinationDate = '{{ $prescription->examination->examination_date->format('Y-m-d\TH:i') }}';
+                // Use today's date for price calculation
+                const today = new Date().toISOString();
 
                 console.log('Fetching prices for medicine (edit):', {
                     medicineId: medicineId,
-                    examinationDate: examinationDate,
+                    todayDate: today,
                     url: `/api/medicines/${medicineId}/prices`
                 });
 
@@ -129,9 +178,11 @@
                     .then(data => {
                         console.log('Price API response data (edit):', data);
 
-                        // Find current price based on examination date
-                        const currentPrice = findCurrentPrice(data.prices, examinationDate);
+                        // Find current price based on today's date
+                        const currentPrice = findCurrentPrice(data.prices, today);
+                        console.log('Current price found (edit):', currentPrice);
                         unitPrice.value = currentPrice ?? 0;
+                        console.log('Unit price set to (edit):', unitPrice.value);
                         updateTotalPrice();
                     })
                     .catch(error => {
@@ -149,24 +200,54 @@
                 const target = new Date(targetDate);
 
                 for (const price of prices) {
-                    const startDateStr = price.start_date?.value || price.start_date;
-                    const endDateStr = price.end_date?.value || price.end_date;
+                    // Handle different date formats from API
+                    let startDateStr, endDateStr;
 
-                    if (!startDateStr || !endDateStr) continue;
+                    if (typeof price.start_date === 'object' && price.start_date?.value) {
+                        startDateStr = price.start_date.value;
+                    } else if (typeof price.start_date === 'string') {
+                        startDateStr = price.start_date;
+                    } else {
+                        console.warn('Invalid start_date format (edit):', price.start_date);
+                        continue;
+                    }
+
+                    if (price.end_date === null || price.end_date === undefined) {
+                        endDateStr = null;
+                    } else if (typeof price.end_date === 'object' && price.end_date?.value) {
+                        endDateStr = price.end_date.value;
+                    } else if (typeof price.end_date === 'string') {
+                        endDateStr = price.end_date;
+                    } else {
+                        console.warn('Invalid end_date format (edit):', price.end_date);
+                        endDateStr = null;
+                    }
+
+                    if (!startDateStr) continue;
 
                     try {
                         const startDate = new Date(startDateStr);
-                        const endDate = new Date(endDateStr);
+                        const endDate = endDateStr ? new Date(endDateStr) : null;
 
-                        if (target >= startDate && target <= endDate) {
-                            return price.unit_price || 0;
+                        // If end_date is null, it means the price is valid from start_date onwards
+                        if (endDate === null) {
+                            if (target >= startDate) {
+                                console.log('Found price with no end date (edit):', price.unit_price);
+                                return price.unit_price || 0;
+                            }
+                        } else {
+                            if (target >= startDate && target <= endDate) {
+                                console.log('Found price in range (edit):', price.unit_price, 'for date:', targetDate);
+                                return price.unit_price || 0;
+                            }
                         }
                     } catch (e) {
-                        console.warn('Error parsing dates for price:', price, e);
+                        console.warn('Error parsing dates for price (edit):', price, e);
                         continue;
                     }
                 }
 
+                console.log('No valid price found for date (edit):', targetDate);
                 return null;
             }
 
@@ -177,12 +258,16 @@
 
                 if (select) {
                     select.addEventListener('change', function() {
+                        console.log('Medicine selected (edit), fetching price...');
                         fetchPrice(this);
                     });
                 }
 
                 if (qty) {
-                    qty.addEventListener('input', updateTotalPrice);
+                    qty.addEventListener('input', function() {
+                        console.log('Quantity changed (edit), updating total price...');
+                        updateTotalPrice();
+                    });
                 }
 
                 if (remove) {
@@ -193,7 +278,17 @@
                 }
             }
 
-            document.querySelectorAll('.item-row').forEach(registerRow);
+            document.querySelectorAll('.item-row').forEach((row, index) => {
+                registerRow(row);
+                const select = row.querySelector('.medicine-select');
+
+                if (select && select.value) {
+                    console.log('Auto-fetching price for existing selected medicine (edit):', select.value);
+                    fetchPrice(select);
+                }
+            });
+
+            updateTotalPrice();
 
             document.getElementById('addItemBtn').addEventListener('click', function() {
                 const container = document.getElementById('items-container');
@@ -204,8 +299,10 @@
                     input.name = input.name.replace(/\[\d+\]/, `[${itemCount}]`);
                     if (input.tagName.toLowerCase() === 'select') {
                         input.selectedIndex = 0;
-                    } else {
+                    } else if (input.type !== 'hidden') {
                         input.value = '';
+                    } else if (input.classList.contains('total-price')) {
+                        input.value = '0';
                     }
                 });
 
