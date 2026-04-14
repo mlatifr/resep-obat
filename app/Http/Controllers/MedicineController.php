@@ -29,18 +29,10 @@ class MedicineController extends Controller
     public function prices($medicineId)
     {
         $prices = $this->medicineService->getMedicinePrices($medicineId);
-        return response()->json(['data' => $prices]);
-    }
 
-    /**
-     * Get current price for a medicine
-     */
-    public function currentPrice($medicineId)
-    {
-        $price = $this->medicineService->getCurrentPrice($medicineId);
         return response()->json([
             'medicine_id' => $medicineId,
-            'current_price' => $price,
+            'prices' => $prices,
         ]);
     }
 }

@@ -4,7 +4,7 @@
 <div class="bg-white rounded-lg shadow-md p-6">
     <div class="flex items-center justify-between mb-6">
         <h1 class="text-3xl font-bold text-gray-900">Buat Pemeriksaan Baru</h1>
-        <a href="{{ route('doctor.dashboard') }}" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">
+        <a href="{{ route('doctor.dashboard') }}" class="bg-gray-500 text-black px-4 py-2 rounded-lg hover:bg-gray-600">
             ← Kembali ke Dashboard
         </a>
     </div>
@@ -117,10 +117,10 @@
 
         <!-- Buttons -->
         <div class="flex gap-4 pt-6 border-t">
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-black font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
                 💾 Simpan Pemeriksaan
             </button>
-            <a href="{{ route('doctor.dashboard') }}" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
+            <a href="{{ route('doctor.dashboard') }}" class="bg-gray-600 hover:bg-gray-700 text-black font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
                 ❌ Batal
             </a>
         </div>

@@ -78,16 +78,16 @@
         <div class="bg-yellow-50 p-4 rounded-lg mb-6">
             <div class="flex justify-between items-center">
                 <p class="text-yellow-800">Belum ada resep untuk pemeriksaan ini.</p>
-                <a href="{{ route('doctor.prescriptions.create', $examination) }}" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Buat Resep</a>
+                <a href="{{ route('doctor.prescriptions.create', $examination) }}" class="bg-blue-600 text-black px-6 py-2 rounded-lg hover:bg-blue-700">Buat Resep</a>
             </div>
         </div>
     @endif
 
     <!-- Action Buttons -->
     <div class="flex gap-4">
-        <a href="{{ route('doctor.examinations.edit', $examination) }}" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Edit</a>
+        <a href="{{ route('doctor.examinations.edit', $examination) }}" class="bg-blue-600 text-black px-6 py-2 rounded-lg hover:bg-blue-700">Edit</a>
         @if(!$examination->prescription)
-            <a href="{{ route('doctor.prescriptions.create', $examination) }}" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700">Buat Resep</a>
+            <a href="{{ route('doctor.prescriptions.create', $examination) }}" class="bg-green-600 text-black px-6 py-2 rounded-lg hover:bg-green-700">Buat Resep</a>
         @endif
     </div>
 </div>

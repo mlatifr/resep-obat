@@ -13,6 +13,7 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
+        /** @var \Illuminate\Contracts\Auth\Authenticatable|\App\Models\User|null $user */
         $user = auth()->user();
         if ($user->isDoctor()) {
             return redirect()->route('doctor.dashboard');
@@ -30,11 +31,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Patient routes (accessible to both doctors and pharmacists)
     Route::resource('patients', PatientController::class);
 
-    // Medicine routes
-    Route::prefix('api/medicines')->group(function () {
+    // Medicine routes (require authentication)
+    Route::middleware('auth')->prefix('api/medicines')->group(function () {
         Route::get('/', [MedicineController::class, 'index'])->name('medicines.index');
         Route::get('/{medicineId}/prices', [MedicineController::class, 'prices'])->name('medicines.prices');
-        Route::get('/{medicineId}/current-price', [MedicineController::class, 'currentPrice'])->name('medicines.current-price');
     });
 
     // Doctor routes
@@ -85,4 +85,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

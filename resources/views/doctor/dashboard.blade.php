@@ -5,14 +5,14 @@
     <h1 class="text-3xl font-bold text-gray-900 mb-6">Dashboard Dokter</h1>
 
     <!-- Quick Actions Card -->
-    <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 mb-8 text-white">
+    <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 mb-8 text-black">
         <h2 class="text-xl font-bold mb-4">🚀 Aksi Cepat</h2>
         <p class="mb-4">Mulai dengan membuat pemeriksaan pasien baru atau tambah pasien ke sistem.</p>
         <div class="flex gap-4">
             <a href="{{ route('doctor.examinations.create') }}" class="bg-white text-blue-600 font-bold py-2 px-4 rounded-lg hover:bg-gray-100 transition duration-200">
                 ➕ Buat Pemeriksaan Sekarang
             </a>
-            <a href="{{ route('patients.create') }}" class="bg-blue-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-800 transition duration-200">
+            <a href="{{ route('patients.create') }}" class="bg-blue-700 text-black font-bold py-2 px-4 rounded-lg hover:bg-blue-800 transition duration-200">
                 ➕ Tambah Pasien
             </a>
         </div>
@@ -38,10 +38,10 @@
 
     <!-- Action Buttons -->
     <div class="flex gap-4 mb-8">
-        <a href="{{ route('doctor.examinations.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
+        <a href="{{ route('doctor.examinations.create') }}" class="bg-blue-600 hover:bg-blue-700 text-black font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
             ➕ Buat Pemeriksaan Baru
         </a>
-        <a href="{{ route('patients.create') }}" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
+        <a href="{{ route('patients.create') }}" class="bg-green-600 hover:bg-green-700 text-black font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200">
             ➕ Tambah Pasien Baru
         </a>
     </div>

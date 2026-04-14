@@ -78,9 +78,9 @@
     <!-- Action Buttons -->
     <div class="flex gap-4">
         @if($prescription->canBeModified())
-            <a href="{{ route('doctor.prescriptions.edit', $prescription) }}" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Edit Resep</a>
+            <a href="{{ route('doctor.prescriptions.edit', $prescription) }}" class="bg-blue-600 text-black px-6 py-2 rounded-lg hover:bg-blue-700">Edit Resep</a>
         @endif
-        <a href="{{ route('doctor.examinations.show', $prescription->examination) }}" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700">Kembali ke Pemeriksaan</a>
+        <a href="{{ route('doctor.examinations.show', $prescription->examination) }}" class="bg-gray-600 text-black px-6 py-2 rounded-lg hover:bg-gray-700">Kembali ke Pemeriksaan</a>
     </div>
 </div>
 @endsection

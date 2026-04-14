@@ -132,15 +132,13 @@ class DoctorController extends Controller
     }
 
     /**
-     * Show medicines to create prescription
+     * Redirect to create prescription with medicine list
      */
     public function selectMedicines(Examination $examination)
     {
         $this->authorize('view', $examination);
 
-        $medicines = $this->medicineService->getMedicines();
-
-        return view('doctor.prescriptions.select-medicines', compact('examination', 'medicines'));
+        return redirect()->route('doctor.prescriptions.create', $examination);
     }
 
     /**
@@ -150,7 +148,9 @@ class DoctorController extends Controller
     {
         $this->authorize('view', $examination);
 
-        return view('doctor.prescriptions.create', compact('examination'));
+        $medicines = $this->medicineService->getMedicines();
+
+        return view('doctor.prescriptions.create', compact('examination', 'medicines'));
     }
 
     /**

@@ -163,6 +163,28 @@ Dimana:
 
 ## 🏃 Menjalankan Aplikasi
 
+### 🚀 Quick Start - Login Credentials
+
+Setelah menjalankan `php artisan migrate --seed`, Anda dapat langsung login dengan akun test berikut:
+
+#### 👨‍⚕️ **Akun Dokter:**
+```
+📧 Email: doctor@example.com
+🔑 Password: password
+🎭 Role: Dokter
+📍 Dashboard: /doctor/dashboard
+```
+
+#### 👩‍💼 **Akun Apoteker:**
+```
+📧 Email: pharmacist@example.com
+🔑 Password: password
+🎭 Role: Apoteker
+📍 Dashboard: /pharmacist/dashboard
+```
+
+**⚠️ Catatan:** Password default ini hanya untuk testing. Ganti password setelah login pertama.
+
 ### Development Server (Setup Lokal)
 
 **Terminal 1 - Laravel Server:**
@@ -219,27 +241,59 @@ php artisan serve --env=production
 
 ## 📝 Menggunakan Aplikasi
 
-### Default Test Credentials
+### 🔐 Login Sistem
 
-**Akun Dokter:**
+Aplikasi ini menggunakan sistem autentikasi berbasis role dengan dua jenis pengguna utama: **Dokter** dan **Apoteker**.
+
+#### **Cara Login:**
+
+1. **Buka Browser** dan akses `http://localhost:8000`
+2. **Masukkan Email dan Password** sesuai role Anda
+3. **Klik "Login"** - sistem akan otomatis mengarahkan ke dashboard sesuai role
+
+#### **Akun Test Default:**
+
+##### 👨‍⚕️ **Akun Dokter:**
 ```
-Email: doctor@example.com
-Password: password
-Role: Dokter
+📧 Email: doctor@example.com
+🔑 Password: password
+🎭 Role: Dokter
+📍 Dashboard: /doctor/dashboard
 ```
 
-**Akun Apoteker:**
+**Fitur yang dapat diakses:**
+- ✅ Membuat dan mengelola data pasien
+- ✅ Membuat catatan pemeriksaan medis
+- ✅ Membuat dan mengedit resep obat
+- ✅ Melihat riwayat pemeriksaan dan resep
+- ✅ Upload berkas pemeriksaan (PDF/Gambar)
+
+##### 👩‍💼 **Akun Apoteker:**
 ```
-Email: pharmacist@example.com
-Password: password
-Role: Apoteker
+📧 Email: pharmacist@example.com
+🔑 Password: password
+🎭 Role: Apoteker
+📍 Dashboard: /pharmacist/dashboard
 ```
+
+**Fitur yang dapat diakses:**
+- ✅ Melihat resep yang menunggu pelayanan
+- ✅ Memproses pembayaran resep
+- ✅ Mengunduh resi pembayaran PDF
+- ✅ Melihat riwayat pembayaran
+- ✅ Mengelola status pembayaran
+
+#### **Catatan Penting:**
+- ⚠️ **Password default hanya untuk testing** - ganti password setelah login pertama
+- 🔒 **Sistem menggunakan role-based access control** - setiap role hanya dapat mengakses fitur sesuai hak akses
+- 📱 **Interface responsive** - dapat digunakan di desktop, tablet, dan mobile
+- 🚪 **Logout otomatis** setelah 2 jam tidak aktif untuk keamanan
 
 ### Workflow Lengkap Sistem
 
 #### **1. Login**
 - Buka `http://localhost:8000` di browser
-- Masuk dengan email dan password yang sesuai
+- Masuk dengan email dan password sesuai role Anda
 - Dashboard akan otomatis mengarahkan ke role-specific dashboard
 
 #### **2. Dokter - Membuat Pemeriksaan Baru**
