@@ -28,7 +28,18 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+
+        if ($user->isDoctor()) {
+            return redirect()->route('doctor.dashboard');
+        }
+
+        if ($user->isPharmacist()) {
+            return redirect()->route('pharmacist.dashboard');
+        }
+
+        return redirect()->route('dashboard');
     }
 
     /**

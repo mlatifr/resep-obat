@@ -108,6 +108,7 @@
             <div><span class="label">Nama</span>: {{ $payment->prescription->examination->patient->name }}</div>
             <div><span class="label">NIK</span>: {{ $payment->prescription->examination->patient->nik }}</div>
             <div><span class="label">Nomor Telepon</span>: {{ $payment->prescription->examination->patient->phone }}</div>
+            <div><span class="label">Dokter Pemeriksa</span>: {{ $payment->prescription->doctor->name }}</div>
         </div>
 
         <hr>
