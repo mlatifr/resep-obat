@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Payment extends Model
@@ -43,6 +42,6 @@ class Payment extends Model
      */
     public static function generateReceiptNumber(): string
     {
-        return 'RCP' . now()->format('Ymd') . sprintf('%04d', Payment::where('created_at', '>=', now()->startOfDay())->count() + 1);
+        return 'RCP'.now()->format('Ymd').sprintf('%04d', Payment::where('created_at', '>=', now()->startOfDay())->count() + 1);
     }
 }

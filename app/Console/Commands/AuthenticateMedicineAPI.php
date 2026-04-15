@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 class AuthenticateMedicineAPI extends Command
 {
     protected $signature = 'medicine-api:auth {email} {password}';
+
     protected $description = 'Authenticate with the external medicine API';
 
     public function handle(MedicineService $medicineService)
@@ -20,10 +21,12 @@ class AuthenticateMedicineAPI extends Command
         if ($medicineService->authenticate($email, $password)) {
             $this->info('✓ Successfully authenticated with medicine API!');
             $this->line('Access token has been cached and will be used for subsequent API calls.');
+
             return 0;
         }
 
         $this->error('✗ Failed to authenticate with medicine API. Please check your credentials.');
+
         return 1;
     }
 }

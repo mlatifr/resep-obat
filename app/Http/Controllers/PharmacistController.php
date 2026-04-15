@@ -8,12 +8,12 @@ use App\Models\Prescription;
 use App\Services\PaymentService;
 use App\Services\PrescriptionService;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class PharmacistController extends Controller
 {
     private PaymentService $paymentService;
+
     private PrescriptionService $prescriptionService;
 
     public function __construct(
@@ -132,7 +132,8 @@ class PharmacistController extends Controller
         ];
 
         $pdf = Pdf::loadView('pharmacist.receipts.pdf', $data);
-        return $pdf->download('Receipt_' . $payment->receipt_number . '.pdf');
+
+        return $pdf->download('Receipt_'.$payment->receipt_number.'.pdf');
     }
 
     /**

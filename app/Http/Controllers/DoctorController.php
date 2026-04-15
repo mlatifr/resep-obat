@@ -10,13 +10,14 @@ use App\Models\Prescription;
 use App\Services\ExaminationService;
 use App\Services\MedicineService;
 use App\Services\PrescriptionService;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class DoctorController extends Controller
 {
     private ExaminationService $examinationService;
+
     private PrescriptionService $prescriptionService;
+
     private MedicineService $medicineService;
 
     public function __construct(
@@ -53,6 +54,7 @@ class DoctorController extends Controller
     public function patientsIndex()
     {
         $patients = Patient::paginate(15);
+
         return view('doctor.patients.index', compact('patients'));
     }
 
@@ -62,6 +64,7 @@ class DoctorController extends Controller
     public function createExamination()
     {
         $patients = Patient::all();
+
         return view('doctor.examinations.create', compact('patients'));
     }
 
@@ -72,7 +75,7 @@ class DoctorController extends Controller
     {
         $vitalSigns = $request->only([
             'height', 'weight', 'systole', 'diastole',
-            'heart_rate', 'respiration_rate', 'temperature', 'blood_type'
+            'heart_rate', 'respiration_rate', 'temperature', 'blood_type',
         ]);
 
         $file = $request->file('file');
@@ -118,7 +121,7 @@ class DoctorController extends Controller
 
         $vitalSigns = $request->only([
             'height', 'weight', 'systole', 'diastole',
-            'heart_rate', 'respiration_rate', 'temperature', 'blood_type'
+            'heart_rate', 'respiration_rate', 'temperature', 'blood_type',
         ]);
 
         $this->examinationService->updateExamination(
@@ -186,7 +189,7 @@ class DoctorController extends Controller
     {
         $this->authorize('update', $prescription);
 
-        if (!$prescription->canBeModified()) {
+        if (! $prescription->canBeModified()) {
             return back()->with('error', 'Resep ini sudah tidak bisa diubah.');
         }
 
@@ -208,7 +211,7 @@ class DoctorController extends Controller
 
         $this->authorize('update', $prescription);
 
-        if (!$prescription->canBeModified()) {
+        if (! $prescription->canBeModified()) {
             return back()->with('error', 'Resep ini sudah tidak bisa diubah.');
         }
 

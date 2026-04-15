@@ -19,6 +19,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     public const ROLE_DOCTOR = 'doctor';
+
     public const ROLE_PHARMACIST = 'pharmacist';
 
     /**

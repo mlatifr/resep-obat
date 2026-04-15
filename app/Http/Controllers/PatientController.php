@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePatientRequest;
 use App\Models\Patient;
-use Illuminate\Http\Request;
 
 class PatientController extends Controller
 {
@@ -14,6 +13,7 @@ class PatientController extends Controller
     public function index()
     {
         $patients = Patient::paginate(15);
+
         return view('patients.index', compact('patients'));
     }
 
@@ -42,6 +42,7 @@ class PatientController extends Controller
     public function show(Patient $patient)
     {
         $patient->load('examinations');
+
         return view('patients.show', compact('patient'));
     }
 

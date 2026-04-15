@@ -6,8 +6,8 @@ use App\Models\Examination;
 use App\Models\Prescription;
 use App\Policies\ExaminationPolicy;
 use App\Policies\PrescriptionPolicy;
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {

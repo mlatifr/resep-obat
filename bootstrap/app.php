@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\EnsureUserIsDoctor;
+use App\Http\Middleware\EnsureUserIsPharmacist;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,8 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'ensure.doctor' => \App\Http\Middleware\EnsureUserIsDoctor::class,
-            'ensure.pharmacist' => \App\Http\Middleware\EnsureUserIsPharmacist::class,
+            'ensure.doctor' => EnsureUserIsDoctor::class,
+            'ensure.pharmacist' => EnsureUserIsPharmacist::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

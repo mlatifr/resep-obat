@@ -25,7 +25,7 @@ class AuditService
                 'ip_address' => request()->ip(),
             ]);
         } catch (\Exception $e) {
-            Log::error('Error logging audit trail: ' . $e->getMessage());
+            Log::error('Error logging audit trail: '.$e->getMessage());
         }
     }
 

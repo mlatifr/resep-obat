@@ -14,7 +14,7 @@ class StorePrescriptionRequest extends FormRequest
     public function rules(): array
     {
         \Log::info('StorePrescriptionRequest validation', [
-            'all_data' => $this->all()
+            'all_data' => $this->all(),
         ]);
 
         return [

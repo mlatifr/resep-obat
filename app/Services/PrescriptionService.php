@@ -8,6 +8,7 @@ use App\Models\PrescriptionItem;
 class PrescriptionService
 {
     private AuditService $auditService;
+
     private MedicineService $medicineService;
 
     public function __construct(AuditService $auditService, MedicineService $medicineService)
@@ -49,7 +50,7 @@ class PrescriptionService
      */
     public function updatePrescription(Prescription $prescription, array $items, ?string $notes = null): Prescription
     {
-        if (!$prescription->canBeModified()) {
+        if (! $prescription->canBeModified()) {
             throw new \Exception('This prescription cannot be modified.');
         }
 

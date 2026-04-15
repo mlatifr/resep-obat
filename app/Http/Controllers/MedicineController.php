@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Services\MedicineService;
-use Illuminate\Http\Request;
 
 class MedicineController extends Controller
 {
@@ -20,6 +19,7 @@ class MedicineController extends Controller
     public function index()
     {
         $medicines = $this->medicineService->getMedicines();
+
         return response()->json(['data' => $medicines]);
     }
 

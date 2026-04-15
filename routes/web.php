@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\DoctorController;
-use App\Http\Controllers\PharmacistController;
-use App\Http\Controllers\PatientController;
 use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\PatientController;
+use App\Http\Controllers\PharmacistController;
 use App\Http\Controllers\ProfileController;
+use App\Models\User;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -13,13 +15,14 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
-        /** @var \Illuminate\Contracts\Auth\Authenticatable|\App\Models\User|null $user */
+        /** @var Authenticatable|User|null $user */
         $user = auth()->user();
         if ($user->isDoctor()) {
             return redirect()->route('doctor.dashboard');
         } elseif ($user->isPharmacist()) {
             return redirect()->route('pharmacist.dashboard');
         }
+
         return view('dashboard');
     })->name('dashboard');
 
@@ -85,4 +88,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

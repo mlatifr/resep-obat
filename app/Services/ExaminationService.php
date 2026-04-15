@@ -3,9 +3,8 @@
 namespace App\Services;
 
 use App\Models\Examination;
-use App\Models\Patient;
 use App\Models\VitalSigns;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\UploadedFile;
 
 class ExaminationService
 {
@@ -24,7 +23,7 @@ class ExaminationService
         int $doctorId,
         array $data,
         ?array $vitalSigns = null,
-        ?\Illuminate\Http\UploadedFile $file = null
+        ?UploadedFile $file = null
     ): Examination {
         $examination = Examination::create([
             'patient_id' => $patientId,
